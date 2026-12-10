@@ -3,34 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>考研笔记</title>
-<meta name="description" content="考研笔记：手写笔记整理成的思维导图。">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120f);--ink:light-dark(#1d1a17,#efe9e1);--soft:light-dark(#6b625a,#a99f94);--line:light-dark(#e6dfd6,#3a332c);--card:light-dark(#fffdfa,#1d1915);--red:light-dark(#b3121f,#e0434c);--band:light-dark(#b3121f,#5c0d14)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif}
-header{background:var(--band);color:#fff7f2;padding:clamp(32px,6vw,64px) max(5vw,16px)}
-h1{font:900 clamp(32px,6vw,52px)/1.05 "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;margin:0 0 8px;max-width:900px;margin-inline:auto}
-header p{margin:0 auto;max-width:900px;opacity:.88}
-main{max-width:900px;margin:0 auto;padding:32px max(5vw,16px)}
-h2{font:900 22px/1.2 "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;color:var(--red);margin:0 0 14px}
-.item{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:6px solid var(--red);background:var(--card);border-radius:12px;padding:18px 20px}
-.item h3{margin:0 0 2px;font-size:18px}
-.item p{margin:0;color:var(--soft);font-size:15px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:500;border:1.5px solid var(--red);color:var(--red)}
-.btns a.main{background:var(--red);color:#fff}
-.btns a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-</style>
+<title>考研论坛</title>
+<meta name="description" content="面向所有考研人的公开论坛：政治、英语、数学、专业课分版块交流，附手写笔记整理的思维导图。">
+<link rel="stylesheet" href="assets/forum.css">
 </head>
 <body>
-<header><h1>考研笔记</h1><p>手写笔记整理成的思维导图，手机和电脑都能看。</p></header>
-<main>
- <h2>政治 · 马原</h2>
- <div class="item">
-  <div><h3>政经思维导图</h3><p>劳动创造价值 → 剩余价值 → 垄断 → 国家与国际垄断 → 有机构成 → 经济危机</p></div>
-  <div class="btns"><a class="main" href="政治/马原/政经思维导图.html">打开导图</a><a href="政治/马原/政经思维导图.pdf">PDF</a></div>
+<nav class="nav"><div class="wrap"><a class="logo" href="./">考研论坛</a><a class="l" href="./" aria-current="page">首页</a><a class="l" href="#notes">笔记</a><a class="l" href="https://github.com/Ailixiya12311/kaoyan/discussions">GitHub 讨论区</a></div></nav>
+<header class="hero"><div class="wrap">
+ <h1>考研人的交流角</h1>
+ <p>按科目分版块提问、讨论、打卡，也能下载整理好的思维导图。用 GitHub 账号登录就能发帖回复。</p>
+ <div class="acts"><a class="btn" href="board.html#wenda">去问答求助</a><a class="btn o" href="board.html#daka">今日打卡</a></div>
+</div></header>
+<main class="wrap">
+ <div class="cols">
+  <div>
+   <div id="boards"></div>
+   <section class="box" id="notes"><h2>精华笔记 <small>手写笔记整理，可在线看或下载 PDF</small></h2><div id="notelist"></div></section>
+  </div>
+  <aside class="side">
+   <section class="box"><h2>怎么发帖</h2><ol><li>点进一个版块</li><li>在页面下方用 GitHub 账号登录</li><li>写下问题或心得，发表</li><li>别人可以回复、点赞</li></ol><p>没有 GitHub 账号？在 github.com 免费注册一个，两分钟搞定。</p></section>
+   <section class="box"><h2>版规</h2><ol><li>友善交流，不人身攻击</li><li>提问写清科目、题目来源</li><li>不发广告、不卖资料</li><li>分享资料注意版权</li></ol></section>
+  </aside>
  </div>
 </main>
+<p class="foot">论坛帖子保存在 GitHub Discussions 上 · <a href="https://github.com/Ailixiya12311/kaoyan">项目仓库</a></p>
+<script src="assets/boards.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const B=window.KY_BOARDS||[],N=window.KY_NOTES||[];
+const groups=[...new Set(B.map(b=>b.g))];
+document.getElementById("boards").innerHTML=groups.map(g=>`<section class="box"><h2>${esc(g)} <small>${B.filter(b=>b.g===g).length} 个版块</small></h2>${
+ B.filter(b=>b.g===g).map(b=>{const n=N.filter(x=>x.board===b.id).length;
+  return `<a class="row" href="board.html#${esc(b.id)}"><span class="ico" style="background:${esc(b.c)}">${esc(b.name.slice(0,1))}</span><span><b>${esc(b.name)}</b><span class="d">${esc(b.d)}</span></span><span class="go">${n?`${n} 篇笔记 · `:""}进入 →</span></a>`}).join("")}</section>`).join("");
+document.getElementById("notelist").innerHTML=N.map(x=>{const b=B.find(b=>b.id===x.board)||{name:"",c:"#888"};
+ return `<a class="row" href="${esc(x.href)}"><span class="ico" style="background:${esc(b.c)}">导</span><span><b><span class="tag" style="color:${esc(b.c)}">${esc(b.name)}</span>${esc(x.t)}</b><span class="d">${esc(x.d)}</span></span><span class="go">${esc(x.date)}</span></a>`}).join("");
+}
+</script>
 </body>
 </html>

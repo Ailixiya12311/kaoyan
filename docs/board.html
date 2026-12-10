@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版块 · 考研论坛</title>
+<meta name="description" content="考研论坛版块页：在这里发帖、回复、点赞。">
+<link rel="stylesheet" href="assets/forum.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="logo" href="./">考研论坛</a><a class="l" href="./">首页</a><a class="l" href="./#notes">笔记</a><a class="l" href="https://github.com/Ailixiya12311/kaoyan/discussions">GitHub 讨论区</a></div></nav>
+<header class="hero"><div class="wrap">
+ <p id="crumb" style="opacity:.8;margin-bottom:6px"></p>
+ <h1 id="bt">版块</h1>
+ <p id="bd"></p>
+</div></header>
+<main class="wrap">
+ <div class="cols">
+  <div>
+   <section class="box" id="bnotes" hidden><h2>本版笔记</h2><div id="nl"></div></section>
+   <section class="box"><h2>帖子与回复 <small>登录 GitHub 后在下方发表，按时间排列</small></h2><div class="cm" id="cm"></div></section>
+  </div>
+  <aside class="side">
+   <section class="box"><h2>其他版块</h2><div id="others"></div></section>
+  </aside>
+ </div>
+</main>
+<p class="foot">论坛帖子保存在 GitHub Discussions 上 · <a href="https://github.com/Ailixiya12311/kaoyan">项目仓库</a></p>
+<script src="assets/boards.js"></script>
+<script src="assets/giscus.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const B=window.KY_BOARDS||[],N=window.KY_NOTES||[];
+const show=()=>{
+ const id=location.hash.slice(1),b=B.find(x=>x.id===id)||B[0];
+ document.title=`${b.name} · 考研论坛`;
+ document.getElementById("crumb").textContent=b.g===b.name?"版块":`${b.g} / ${b.name}`;
+ document.getElementById("bt").textContent=b.name;
+ document.getElementById("bd").textContent=b.d;
+ const ns=N.filter(x=>x.board===b.id);
+ document.getElementById("bnotes").hidden=!ns.length;
+ document.getElementById("nl").innerHTML=ns.map(x=>`<a class="row" href="${esc(x.href)}"><span class="ico" style="background:${esc(b.c)}">导</span><span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span></span><span class="go">打开 →</span></a>`).join("");
+ document.getElementById("others").innerHTML=B.filter(x=>x.id!==b.id).map(x=>`<a class="row" href="#${esc(x.id)}"><span class="ico" style="background:${esc(x.c)}">${esc(x.name.slice(0,1))}</span><span><b>${esc(x.name)}</b></span></a>`).join("");
+ const cm=document.getElementById("cm");cm.innerHTML="";
+ window.kyMountComments(cm,`版块：${b.name}`);
+ scrollTo(0,0);
+};
+addEventListener("hashchange",show);show();
+}
+</script>
+</body>
+</html>
