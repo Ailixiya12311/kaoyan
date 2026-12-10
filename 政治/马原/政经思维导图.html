@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政经思维导图</title>
+<meta name="claude:search" content="考研政治马原政治经济学部分的思维导图，由手写笔记整理而成。从劳动创造价值讲到剩余价值、资本积累、垄断、金融资本、国家垄断与国际垄断，再到资本有机构成和经济危机。每个分支是一张可折叠的树状卡片，顶部有一条逻辑主线。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday study: a revision sheet you pin above the desk
+   IDEA a teacher's red-ink mind map on lined exam paper, one colour per chapter
+   PICTURE the map itself: a red chain of the whole logic, then branch cards with drawn tree lines
+   COLOUR white paper, ink, exam red leading; six chapter hues on the branch lines only
+   TYPE Noto Serif SC heavy for titles, Noto Sans SC for nodes
+   LAYOUT red title band with the logic chain; cards in 2 columns on laptop, 1 on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120f);--ink:light-dark(#1d1a17,#efe9e1);--soft:light-dark(#6b625a,#a99f94);--line:light-dark(#e6dfd6,#3a332c);--card:light-dark(#fffdfa,#1d1915);--red:light-dark(#b3121f,#e0434c);--band:light-dark(#b3121f,#5c0d14);--bandink:#fff7f2;--hl:light-dark(#fff1c7,#4a3a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+h1{font:900 clamp(32px,5vw,50px)/1.05 "Noto Serif SC",serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{margin:0 0 26px;opacity:.88;font-size:16px}
+.chain{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;list-style:none;margin:0;padding:0}
+.chain li{display:flex;align-items:center;gap:4px}
+.chain a{color:var(--bandink);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--bandink) 55%,transparent);border-radius:999px;padding:6px 14px;font-weight:500;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.chain a:hover,.chain a:focus-visible{background:var(--bandink);color:var(--band);outline:none}
+.chain li+li::before{content:"→";opacity:.7;margin-right:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;border-top:6px solid var(--c);scroll-margin-top:16px}
+.card h2{font:900 24px/1.2 "Noto Serif SC",serif;margin:0 0 4px;color:var(--c)}
+.card .k{margin:0 0 12px;color:var(--soft);font-size:14px}
+ul.t{list-style:none;margin:0;padding:0}
+ul.t ul{list-style:none;margin:0;padding-left:22px;position:relative}
+ul.t li{position:relative;padding:3px 0}
+ul.t ul>li::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+ul.t ul>li:last-child::before{bottom:auto;height:17px}
+ul.t ul>li::after{content:"";position:absolute;left:-14px;top:17px;width:10px;border-top:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+details>summary{list-style:none;cursor:pointer;display:block}
+details>summary::-webkit-details-marker{display:none}
+.n{display:inline;padding:1px 0}
+summary .n::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid var(--c);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-right:7px;vertical-align:2px;transition:transform .15s}
+details[open]>summary .n::before{transform:rotate(90deg)}
+summary:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:4px}
+.n b{font-weight:700}
+.key{background:var(--hl);padding:0 3px;border-radius:3px}
+.tag{font-size:13px;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.fx{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:8px;padding:4px 10px;margin:2px 0;flex-wrap:wrap}
+.fr{display:inline-flex;flex-direction:column;text-align:center;line-height:1.3;vertical-align:middle}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr span:last-child{padding:0 4px}
+.note{display:block;font-size:14px;color:var(--red);margin-top:2px}
+.note::before{content:"核对 ";font-weight:700}
+.bar{display:flex;margin:6px 0 2px;border-radius:6px;overflow:hidden;font-size:14px;max-width:420px}
+.bar span{padding:6px 8px;color:#fff;white-space:nowrap}
+.foot{color:var(--soft);font-size:14px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){summary .n::before{transition:none}}
+@media(max-width:600px){.card{padding:16px 14px 12px}ul.t ul{padding-left:18px}ul.t ul>li::before,ul.t ul>li::after{left:-12px}ul.t ul>li::after{width:8px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>政经思维导图</h1>
+  <p class="sub">马原 · 政治经济学，按手写笔记的推理链整理。点主线里的一环可以跳到对应分支。</p>
+  <ol class="chain" id="chain"></ol>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap">
+  <div class="tools"><button id="openAll" type="button">全部展开</button><button id="closeAll" type="button">只看主干</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">内容来自三页手写笔记；标“核对”的地方是笔记写法和教材表述有出入，建议对照课本。</p>
+ </div>
+</main>
+<script>
+{
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const B=[
+{id:"value",c:"#c0392b",t:"① 劳动创造价值",k:"价值从哪来、价值量由什么决定",n:[
+ ["<b>劳动时间</b> → 劳动量 → <b>价值量</b>"],
+ ["劳动二重性",[
+  ["看得见：具体形式的劳动 → <span class=key>具体劳动</span> → 生产<b>使用价值</b>"],
+  ["看不见：抽象的劳动 → <span class=key>抽象劳动</span> → 生产<b>价值</b>"]]],
+ ["生产同样商品，耗费的劳动时间不一致",[
+  ["个别劳动时间 → 个别价值",[
+   ['例：甲 5 min、乙 6 min、丙 7 min<div class="bar"><span style="background:#d98880;flex:5">甲 5</span><span style="background:#c0392b;flex:6">乙 6</span><span style="background:#922b21;flex:7">丙 7</span></div>']]],
+  [`<span class=fx>${F("5 + 6 + 7","3")} = 6 min</span> → <span class=key>社会必要劳动时间</span>`]]],
+ ["任何商品出售都按<b>统一市场价</b>",[
+  ["计算生产一件商品的平均劳动时间 ⇒ 社会必要劳动时间 ⇒ 决定价值 ⇒ <b>社会价值</b>"]]]
+]},
+{id:"surplus",c:"#d35400",t:"② 提高劳动生产率",k:"为了多赚钱：降低个别价值",n:[
+ ["每个生产者都想赚更多钱 → 降低商品个别价值 → 降低生产商品的劳动时间 → <b>提高劳动生产率</b>",[
+  ["① 其他生产者跟上",[
+   ["全行业劳动生产率↑ → 全社会劳动生产率↑"],
+   ["生产衣服、面包的劳动时间↓ → 劳动力价值↓ → 必要劳动时间↓"],
+   ["→ 获取 <span class=key>相对剩余价值</span>"]]],
+  ["② 其他生产者跟不上",[
+   ["个别效率高于全行业 → <b>个别价值 &lt; 社会价值</b> → 赚更多钱"],
+   ["→ 获取 <span class=key>超额剩余价值</span>"]]]]],
+ ["富起来 → <span class=key>资本积累</span>",[
+  ["A 扩大生产规模",[["工厂↑ → 赚钱快 → 越富 → <b>贫富两极分化</b>"]]],
+  ["B 更新设备、改进技术",[
+   ["生产效率更高 → 个别价值 &lt; 社会价值 → 继续获取超额剩余价值"],
+   ["不需要那么多工人 → 工人失业 → 产生<b>资本主义失业</b>现象"]]],
+  ["C 收购、吞并其他企业 → 进入下一分支「垄断」"]]]
+]},
+{id:"monopoly",c:"#7d3c98",t:"③ 垄断与金融资本",k:"从资本集中到控制国家、走向世界",n:[
+ ["资本集中 → 生产集中 → <span class=key>形成垄断</span> → 工业垄断资本",[
+  ["压低原料价格 → 垄断低价"],
+  ["抬高商品销售价格 → 垄断高价"],
+  ["二者合称 <b>垄断价格</b>；目的：获取<b>高额垄断利润</b>"],
+  ["特点",[["① 拥有巨额财富"],["② 控制社会生产"],["经济目标实现后 → <b>谋求政治地位</b>（实力不够）"]]]]],
+ ["工业垄断资本 + 银行垄断资本 → 合作 → 融合 → <span class=key>金融资本</span> <span class=tag>两参一联</span>"],
+ ["背后：<b>金融寡头</b> → 操纵、控制国家政权",[
+  ["政治：同政府的「个人联合」"],
+  ["经济：参与制"],
+  ["影响政策：建立政策咨询机构"]]]
+]},
+{id:"state",c:"#1f618d",t:"④ 国家垄断与国际垄断",k:"实力还不够 → 控制国家 → 向世界扩张",n:[
+ ["私人资本与国家政权融合 → <span class=key>国家垄断资本主义</span>（控制了整个国家）"],
+ ["还不够 → 向世界扩张 → 垄断资本在世界范围扩展 → <b>资本输出</b>",[
+  ["借贷资本输出"],["生产资本输出"],["商品资本输出"]]],
+ ["⇒ <b>经济全球化</b> → 制定化解纠纷、瓜分世界的规则 → <span class=key>国际垄断同盟</span>（组织）",[
+  ["早期：国际卡特尔"],
+  ["当代：欧盟、G7"],
+  ["调节机制：WTO"]]]
+]},
+{id:"labor",c:"#117a65",t:"⑤ 价值的目的与剩余价值",k:"为什么要交换；资本家靠什么赚钱",n:[
+ ["创造价值的目的？为什么要从商品中分离出价值 → <b>为了交换（买卖）</b>",[
+  ["交换不成功 → 只能自用 → 生产商品耗费的一切劳动为自己 ⇒ <span class=key>私人劳动</span>"],
+  ["交换成功 → 被社会其他人用 → 生产商品的劳动为社会 ⇒ <span class=key>社会劳动</span>"]]],
+ ["资本家劳动吗？<b>不劳动！</b> → 雇佣工人",[
+  ["① 购买工人的<b>劳动能力</b>"],
+  ["② 给多少钱？→ 给劳动力商品的价值就行（两个面包、衣服）"]]],
+ ["购买劳动力 → <span class=key>劳动力成为商品</span>",[
+  ["使用价值：使用劳动 → 劳动过程"],
+  ["价值：① 维持本人生存必需品的价值 ② 养活一家人 ③ 教育培训费用"]]],
+ ["开始劳动：工资 100 元（即劳动力的价值），干 8 h，1 h 创造 50 元",[
+  ['<div class="bar"><span style="background:#45b39d;flex:2">2 h 必要</span><span style="background:#117a65;flex:6">6 h 剩余劳动</span></div>'],
+  ["必要劳动 2 h（2 × 50 = 100 元）→ <b>再生产劳动力价值</b>（通过劳动再现你的劳动力价值）"],
+  ["剩余劳动 6 h → <b>生产剩余价值</b>（300 元）"],
+  ['再生产劳动力价值 = 工资 = <b>可变资本</b><span class="note">笔记里接着写了「= 可变资本 + 不变资本 = 全部资本」，这不对：工资只对应可变资本 v，全部预付资本才是 c + v。</span>']]],
+ [`<span class=fx>剩余价值率 = ${F("剩余价值 m","劳动力价值（可变资本 v）")}</span> 反映资本<b>剥削程度</b>`]
+]},
+{id:"capital",c:"#2e4053",t:"⑥ 资本构成与经济危机",k:"有机构成提高是一般趋势，最终引起危机",n:[
+ ["资本的划分",[
+  ["可变资本：购买<b>劳动力</b>的资本"],
+  ["不变资本：购买<b>生产资料</b>的资本"],
+  ["两者合计 = 全部资本 = <b>全部预付资本</b>"]]],
+ [`<span class=fx>资本技术构成 = ${F("生产资料数量","劳动力数量")}</span> 物与人之比`],
+ [`<span class=fx>资本价值构成 = ${F("不变资本","可变资本")}</span> 钱与钱之比`,[
+  ["影响因素",[["① 需要的生产资料数量变化"],["② 生产资料降价"],["③ 需要的工人数量↓"],["④ 工人工资降低"]]]]],
+ [`<span class=fx>资本有机构成 = ${F("不变资本","可变资本")}</span> 钱与钱之比`,[
+  ["由<b>技术构成决定</b>：只有 ①③ 导致的价值构成变化，才是有机构成"],
+  ["有机构成的<span class=key>提高</span>是资本主义生产的一般趋势"]]],
+ ["个别企业改进技术、更新设备 → 提高劳动生产率",[
+  ["① 有机构成↑ → 工人失业"],
+  ["② 其他企业跟不跟进……",[
+   ["资本家更有钱、工人更穷"],
+   ["资本掌握在资本家手中"],
+   ["无法执行流通手段、支付手段"],
+   ["→ 引起 <span class=key>经济危机</span>",[
+    ["四个阶段：<b>危机</b>、萧条、复苏、高涨"],
+    ["危机：必经阶段、基本阶段"]]]]]]]
+]}
+];
+const node=(x,d)=>{const [h,k]=x;if(!k)return `<li><span class=n>${h}</span></li>`;
+ return `<li><details${d<2?" open":""}><summary><span class=n>${h}</span></summary><ul>${k.map(y=>node(y,d+1)).join("")}</ul></details></li>`};
+document.getElementById("grid").innerHTML=B.map(b=>`<section class=card id="${b.id}" style="--c:${b.c}"><h2>${b.t}</h2><p class=k>${b.k}</p><ul class=t>${b.n.map(x=>node(x,1)).join("")}</ul></section>`).join("");
+const steps=[["value","劳动创造价值"],["surplus","剩余价值"],["surplus","资本积累"],["monopoly","垄断"],["monopoly","金融资本"],["state","国家垄断"],["state","国际垄断"],["capital","有机构成↑"],["capital","经济危机"]];
+document.getElementById("chain").innerHTML=steps.map(([i,s])=>`<li><a href="#${i}">${s}</a></li>`).join("");
+const all=()=>document.querySelectorAll("#grid details");
+document.getElementById("openAll").addEventListener("click",()=>all().forEach(d=>d.open=true));
+document.getElementById("closeAll").addEventListener("click",()=>all().forEach(d=>d.open=false));
+}
+</script>
+</body>
+</html>
