@@ -5,24 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>政经思维导图</title>
 <meta name="claude:search" content="考研政治马原政治经济学部分的思维导图，由手写笔记整理而成。从劳动创造价值讲到剩余价值、资本积累、垄断、金融资本、国家垄断与国际垄断，再到资本有机构成和经济危机。每个分支是一张可折叠的树状卡片，顶部有一条逻辑主线。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<meta name="description" content="考研政治马原政治经济学思维导图：劳动创造价值、剩余价值、资本积累、垄断、国家垄断、国际垄断、资本有机构成、经济危机。">
 <style>
 /* VOICE everyday study: a revision sheet you pin above the desk
    IDEA a teacher's red-ink mind map on lined exam paper, one colour per chapter
    PICTURE the map itself: a red chain of the whole logic, then branch cards with drawn tree lines
    COLOUR white paper, ink, exam red leading; six chapter hues on the branch lines only
-   TYPE Noto Serif SC heavy for titles, Noto Sans SC for nodes
+   TYPE system Songti/serif heavy for titles, system sans (PingFang/YaHei) for nodes; no web fonts so it loads fast in China
    LAYOUT red title band with the logic chain; cards in 2 columns on laptop, 1 on phone */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120f);--ink:light-dark(#1d1a17,#efe9e1);--soft:light-dark(#6b625a,#a99f94);--line:light-dark(#e6dfd6,#3a332c);--card:light-dark(#fffdfa,#1d1915);--red:light-dark(#b3121f,#e0434c);--band:light-dark(#b3121f,#5c0d14);--bandink:#fff7f2;--hl:light-dark(#fff1c7,#4a3a12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--band);color:var(--bandink)}
-h1{font:900 clamp(32px,5vw,50px)/1.05 "Noto Serif SC",serif;letter-spacing:-.02em;margin:0 0 6px}
+h1{font:900 clamp(32px,5vw,50px)/1.05 "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;letter-spacing:-.02em;margin:0 0 6px}
 .sub{margin:0 0 26px;opacity:.88;font-size:16px}
 .chain{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;list-style:none;margin:0;padding:0}
 .chain li{display:flex;align-items:center;gap:4px}
@@ -35,7 +34,7 @@ button:hover{border-color:var(--red);color:var(--red)}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;border-top:6px solid var(--c);scroll-margin-top:16px}
-.card h2{font:900 24px/1.2 "Noto Serif SC",serif;margin:0 0 4px;color:var(--c)}
+.card h2{font:900 24px/1.2 "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;margin:0 0 4px;color:var(--c)}
 .card .k{margin:0 0 12px;color:var(--soft);font-size:14px}
 ul.t{list-style:none;margin:0;padding:0}
 ul.t ul{list-style:none;margin:0;padding-left:22px;position:relative}
@@ -61,13 +60,30 @@ summary:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radiu
 .bar{display:flex;margin:6px 0 2px;border-radius:6px;overflow:hidden;font-size:14px;max-width:420px}
 .bar span{padding:6px 8px;color:#fff;white-space:nowrap}
 .foot{color:var(--soft);font-size:14px;margin-top:22px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;font-size:15px}
+.top a{color:var(--bandink);text-decoration:none;opacity:.9}
+.top a:hover{opacity:1;text-decoration:underline}
+.tools{align-items:center}
+.tools .sp{flex:1}
+#q{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,280px)}
+#q:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--red)}
+#cnt{color:var(--soft);font-size:14px;white-space:nowrap}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.hit>.n,.hit>details>summary>.n{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px}
+.card.dim{opacity:.35}
+body.recite .key{color:transparent;background:color-mix(in srgb,var(--c) 30%,transparent);cursor:pointer;user-select:none;transition:color .15s}
+body.recite .key.shown{color:inherit;background:var(--hl)}
+.tip{font-size:14px;color:var(--soft);margin:-8px 0 16px;display:none}
+body.recite .tip{display:block}
 @media(prefers-reduced-motion:reduce){summary .n::before{transition:none}}
-@media(max-width:600px){.card{padding:16px 14px 12px}ul.t ul{padding-left:18px}ul.t ul>li::before,ul.t ul>li::after{left:-12px}ul.t ul>li::after{width:8px}}
+@media print{.top,.tools,.tip,.foot{display:none}.band{padding:12px 0}header.band{padding:16px 18px;border-radius:10px;margin-bottom:12px}h1{font-size:30px}.sub{margin-bottom:12px}.chain a{min-height:28px;padding:3px 10px}.grid{grid-template-columns:1fr 1fr;gap:10px}body{font-size:12.5px}.card{padding:12px 12px 8px;break-inside:avoid}.card h2{font-size:18px}.card.dim{opacity:1}body.recite .key{color:inherit}header,.bar span,.fx,.key{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:600px){#q{width:100%}.tools .sp{display:none}.tools button{flex:1 1 40%;padding:0 10px}.card{padding:16px 14px 12px}ul.t ul{padding-left:18px}ul.t ul>li::before,ul.t ul>li::after{left:-12px}ul.t ul>li::after{width:8px}}
 </style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
+  <nav class="top"><a href="../../">← 考研笔记首页</a><a href="政经思维导图.pdf">下载 PDF</a></nav>
   <h1>政经思维导图</h1>
   <p class="sub">马原 · 政治经济学，按手写笔记的推理链整理。点主线里的一环可以跳到对应分支。</p>
   <ol class="chain" id="chain"></ol>
@@ -75,7 +91,8 @@ summary:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radiu
 </header>
 <main class="band">
  <div class="wrap">
-  <div class="tools"><button id="openAll" type="button">全部展开</button><button id="closeAll" type="button">只看主干</button></div>
+  <div class="tools"><input id="q" type="search" placeholder="搜索：如 剩余价值、垄断" aria-label="搜索导图" autocomplete="off"><span id="cnt" aria-live="polite"></span><span class="sp"></span><button id="openAll" type="button">全部展开</button><button id="closeAll" type="button">只看主干</button><button id="recite" type="button" aria-pressed="false">背诵模式</button><button id="prt" type="button">打印</button></div>
+  <p class="tip">背诵模式：黄色关键词已遮住，先自己回忆，再点一下查看答案。再点「背诵模式」退出。</p>
   <div class="grid" id="grid"></div>
   <p class="foot">内容来自三页手写笔记；标“核对”的地方是笔记写法和教材表述有出入，建议对照课本。</p>
  </div>
@@ -178,6 +195,27 @@ document.getElementById("grid").innerHTML=B.map(b=>`<section class=card id="${b.
 const steps=[["value","劳动创造价值"],["surplus","剩余价值"],["surplus","资本积累"],["monopoly","垄断"],["monopoly","金融资本"],["state","国家垄断"],["state","国际垄断"],["capital","有机构成↑"],["capital","经济危机"]];
 document.getElementById("chain").innerHTML=steps.map(([i,s])=>`<li><a href="#${i}">${s}</a></li>`).join("");
 const all=()=>document.querySelectorAll("#grid details");
+const q=document.getElementById("q"),cnt=document.getElementById("cnt");
+const run=()=>{const v=q.value.trim().toLowerCase();let n=0;
+ document.querySelectorAll("#grid li").forEach(li=>li.classList.remove("hit"));
+ document.querySelectorAll("#grid .card").forEach(c=>{let h=0;
+  if(v){c.querySelectorAll("li").forEach(li=>{const own=li.querySelector(":scope>.n,:scope>details>summary>.n");
+   if(own&&own.textContent.toLowerCase().includes(v)){li.classList.add("hit");h++;let d=li.parentElement.closest("details");while(d){d.open=true;d=d.parentElement.closest("details")}}});
+   if(c.querySelector("h2").textContent.toLowerCase().includes(v))h++}
+  c.classList.toggle("dim",!!v&&!h);n+=h});
+ cnt.textContent=v?(n?`找到 ${n} 处`:"没有找到"):"";
+ const f=document.querySelector("#grid .hit");if(f&&v)f.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+let tm;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(run,200)});
+q.addEventListener("keydown",e=>{if(e.key==="Escape"){q.value="";run()}});
+const rc=document.getElementById("recite");
+const setRecite=on=>{document.body.classList.toggle("recite",on);rc.setAttribute("aria-pressed",on);document.querySelectorAll(".key.shown").forEach(k=>k.classList.remove("shown"));try{localStorage.setItem("zj-recite",on?"1":"")}catch(e){}};
+rc.addEventListener("click",()=>setRecite(!document.body.classList.contains("recite")));
+document.getElementById("grid").addEventListener("click",e=>{const k=e.target.closest(".key");if(k&&document.body.classList.contains("recite")){e.preventDefault();k.classList.toggle("shown")}});
+try{if(localStorage.getItem("zj-recite"))setRecite(true)}catch(e){}
+let before=[];
+addEventListener("beforeprint",()=>{before=[...all()].map(d=>d.open);all().forEach(d=>d.open=true)});
+addEventListener("afterprint",()=>{all().forEach((d,i)=>d.open=before[i]??d.open)});
+document.getElementById("prt").addEventListener("click",()=>print());
 document.getElementById("openAll").addEventListener("click",()=>all().forEach(d=>d.open=true));
 document.getElementById("closeAll").addEventListener("click",()=>all().forEach(d=>d.open=false));
 }
